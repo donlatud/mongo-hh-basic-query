@@ -23,6 +23,9 @@ try {
 
 const collection = db.collection("pizzaOrders");
 
+// Reset collection so re-running app.js gives fresh initial data
+await collection.deleteMany({});
+
 await collection.insertMany(
   orders.map((order) => {
     return {
